@@ -24,7 +24,7 @@ Copyright © 2010-2025
 
 The **Clipper** library is maintained in three programming languages: **C++**, **C#** and **Delphi Pascal**. (While I do most of the library's development in Delphi, I've made a habit of translating it into **C++** and **C#** as a way of developing my skills in these languages too. And as a side benefit, I often find bugs while making these translations.)
 
-The C++ code also contains a [**header file**](https://github.com/PolyClipping/Clipper2/blob/main/CPP/Clipper2Lib/include/clipper2/clipper.export.h) that exports virtually all of the library's features via simple functions. So by compiling this header into a [**DLL**](https://github.com/AngusJohnson/Clipper2/releases/tag/Clipper2_1.0.6_DLL) or shared object, the library can be accessed by almost **any programming language**. And when performance is critical, Delphi and C# users may even prefer accessing the library this way since it'll be faster than the C# or Delphi compiled code (see chart [here](Changes)).
+The C++ code also contains a [**header file**](https://github.com/PolyClipping/Clipper2/blob/main/CPP/Clipper2Lib/include/clipper2/clipper.export.h) that exports virtually all of the library's features via simple functions. So by compiling this header into a [**DLL**](https://github.com/PolyClipping/Clipper2/releases) or shared object, the library can be accessed by almost **any programming language**. And when performance is critical, Delphi and C# users may even prefer accessing the library this way since it'll be faster than the C# or Delphi compiled code (see chart [here](Changes)).
 
 - Delphi: compiles with any version of Delphi back to **Delphi 7**.
 - C#: core library uses **Standard Library 2.0** but the sample code uses .NET5
