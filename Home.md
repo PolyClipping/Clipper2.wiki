@@ -4,9 +4,9 @@ Developer: Angus Johnson
 Copyright © 2010-2025  
 [**Download from GitHub**](https://github.com/PolyClipping/Clipper2)
 
-## Units
+## Headers
 
-[Clipper](Clipper-Unit) · [Clipper.Core](Clipper-Core-Unit) · [Clipper.Engine](Clipper-Engine-Unit) · [Clipper.Export](Clipper-Export-Unit) · [Clipper.Minkowski](Clipper-Minkowski-Unit) · [Clipper.Offset](Clipper-Offset-Unit) · [Clipper.RectClip](Clipper-RectClip-Unit) · [Clipper.Triangulation](Clipper-Triangulation-Unit)
+[clipper.h](Clipper-Unit) · [clipper.core.h](Clipper-Core-Unit) · [clipper.engine.h](Clipper-Engine-Unit) · [clipper.export.h](Clipper-Export-Unit) · [clipper.minkowski.h](Clipper-Minkowski-Unit) · [clipper.offset.h](Clipper-Offset-Unit) · [clipper.rectclip.h](Clipper-RectClip-Unit) · [clipper.triangulation.h](Clipper-Triangulation-Unit)
 
 ## Classes
 

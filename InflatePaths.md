@@ -1,17 +1,6 @@
-<sub>[Home](Home) › [Clipper](Clipper-Unit) › InflatePaths</sub>
+<sub>[Home](Home) › [clipper.h](Clipper-Unit) › InflatePaths</sub>
 
 # InflatePaths
-
-*Delphi*
-
-```pascal
-function InflatePaths(const paths: TPaths64; delta: Double;
- jt: TJoinType; et: TEndType; MiterLimit: double): TPaths64;
-function InflatePaths(const paths: TPathsD; delta: Double;
- jt: TJoinType; et: TEndType; miterLimit: double; precision: integer): TPathsD;
-```
-
-*C++*
 
 ```cpp
 Paths64 InflatePaths(const Paths64& paths, double delta,
@@ -20,17 +9,6 @@ Paths64 InflatePaths(const Paths64& paths, double delta,
 PathsD InflatePaths(const PathsD& paths, double delta,
  JoinType join_type, EndType end_type, double miter_limit = 2.0,
  int precision = 2, double arc_tolerance = 0.0);
-```
-
-*C#*
-
-```csharp
-public static Paths64 InflatePaths(Paths64 paths, double delta,
- JoinType joinType, EndType endType,
- double miterLimit, double arcTolerance = 0.0);
-public static PathsD InflatePaths(PathsD paths, double delta,
- JoinType joinType, EndType endType,
- double miterLimit, int precision = 2, double arcTolerance = 0.0);
 ```
 
 These functions encapsulate most of the features of [**ClipperOffset**](ClipperOffset), the class that performs both polygon and open path offsetting. (And it's important to understand the [**notes**](ClipperOffset#notes) pertaining to offsetting too.)

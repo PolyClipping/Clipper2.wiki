@@ -2,7 +2,7 @@
 
 # License
 
-The **Clipper Library** (including Delphi, C++ & C# source code, other accompanying code, examples and documentation), hereafter called the "Software", has been released under the following license, terms and conditions:
+The **Clipper Library** (including C++ source code, other accompanying code, examples and documentation), hereafter called the "Software", has been released under the following license, terms and conditions:
 
 Boost Software License - Version 1.0 - August 17th, 2003  
 <http://www.boost.org/LICENSE_1_0.txt>

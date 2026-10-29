@@ -1,32 +1,18 @@
-<sub>[Home](Home) › [Clipper.Engine](Clipper-Engine-Unit) › [Clipper64](Clipper64) › Clipper64.ZCallback</sub>
+<sub>[Home](Home) › [clipper.engine.h](Clipper-Engine-Unit) › [Clipper64](Clipper64) › Clipper64.ZCallback</sub>
 
 # Clipper64.ZCallback
-
-*Delphi*
-
-```pascal
-property ZCallback: TZCallback64 //read & write;
-```
-
-*C++*
 
 ```cpp
 void SetZCallback( ZCallback64 cb);
 ```
 
-*C#*
-
-```csharp
-public ZCallback64 ZCallback { get; set; };
-```
-
-*This property is only exposed when the pre-processor directive **USINGZ** has been defined.* If this is the case, an `Int64` `Z` member will be included in the definitions of both the [Point64](Point64) and [PointD](PointD) classes. (This `Z` member is for user defined data and has nothing to do with 3D clipping.)
+*This property is only exposed when the pre-processor directive **USINGZ** has been defined.* If this is the case, an `int64_t` `Z` member will be included in the definitions of both the [Point64](Point64) and [PointD](PointD) classes. (This `Z` member is for user defined data and has nothing to do with 3D clipping.)
 
 While most vertices in clipping solutions will correspond to input (subject and clip) vertices, there will also be new vertices wherever these segments intersect. This callback facilitates assigning user-defined `Z` values at these intersections. To aid the user in determining appropriate `Z` values, the function receives the vertices at both ends of the intersecting segments (ie four vertices). *Subject* vertices will be listed before *clip* vertices in the callback's parameter list.
 
 In the following examples, use the Z callback to flag intersections (Z = 1) and differentiate them from non-intersection vertices (default Z = 0).
 
-**C++ Example:**
+**Example:**
 
 ```cpp
 using namespace Clipper2Lib;
@@ -89,49 +75,6 @@ int main()
   }
   SvgSaveToFile(svg, "usingz_64.svg", 600, 600, 20);        
 }
-```
-
-**C# Example:**
-
-```csharp
-using Clipper2Lib;
-
-public class Application
-{
-  public class MyCallbacks
-  {
-    public void MyCallback64(Point64 bot1, Point64 top1,
-      Point64 bot2, Point64 top2, ref Point64 intersectPt)
-    {
-      intersectPt.Z = 1;
-    }
-  }
-
-  public static void Main()
-  {
-    Paths64 solution = new Paths64();
-    Paths64 subject = new Paths64();
-    subject.Add(Clipper.MakePath(
-      new int[] { 100, 50, 10, 79, 65, 2, 65, 98, 10, 21 }));
-
-    Clipper64 c64 = new Clipper64();
-    MyCallbacks cb = new MyCallbacks();
-    c64.ZCallback = cb.MyCallback64;
-    c64.AddSubject(subject);
-    c64.Execute(ClipType.Union, FillRule.NonZero, solution);
-
-    SvgWriter svg= new SvgWriter();
-    SvgUtils.AddSubject(svg, subject);
-    SvgUtils.AddSolution(svg, solution, false);
-    // draw a red circle around any intersections
-    for (int i = 0; i < solution[0].Count; i++)
-    {
-      if (solution[0][i].Z == 1)
-        svg.DrawCircle(solution[0][i].X, solution[0][i].Y, 
-          4, 1, 0x20FF0000, 0xFFFF0000);
-    }
-    svg.SaveToFile("usingz.svg", 400, 400);
-  }
 ```
 
 ![](images/none2.svg)   ![](images/usingz.svg)

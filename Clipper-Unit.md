@@ -1,8 +1,8 @@
-<sub>[Home](Home) › Clipper</sub>
+<sub>[Home](Home) › clipper.h</sub>
 
-# Clipper
+# clipper.h
 
-This unit has been designed to hide the library's complexities behind a number of simple functions. However, not all of the library's features are accessible here. Less commonly needed features that provide more flexibility can still be accessed from the other units.
+This header has been designed to hide the library's complexities behind a number of simple functions. However, not all of the library's features are accessible here. Less commonly needed features that provide more flexibility can still be accessed from the other headers.
 
 ## Contents
 

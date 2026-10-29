@@ -4,7 +4,7 @@
 
 ### Can I use floating point coordinates with Clipper?
 
-Yes you can. The Clipper Library has two classes which perform clipping operations - [**Clipper64**](Clipper64) and [**ClipperD**](ClipperD). The former class accepts `Int64` coordinates, whereas the latter class accepts `double` coordinates.
+Yes you can. The Clipper Library has two classes which perform clipping operations - [**Clipper64**](Clipper64) and [**ClipperD**](ClipperD). The former class accepts `int64_t` coordinates, whereas the latter class accepts `double` coordinates.
 
 ### If I have a choice, does it make any difference whether I use integer or floating point coordinates when doing clipping operations?
 

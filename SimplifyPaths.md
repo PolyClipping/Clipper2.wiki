@@ -1,21 +1,6 @@
-<sub>[Home](Home) › [Clipper](Clipper-Unit) › SimplifyPaths</sub>
+<sub>[Home](Home) › [clipper.h](Clipper-Unit) › SimplifyPaths</sub>
 
 # SimplifyPaths
-
-*Delphi*
-
-```pascal
-function SimplifyPath(const path: TPath64; epsilon: double;
-  isClosedPath: Boolean = true): TPath64; overload;
-function SimplifyPaths(const paths: TPaths64;
-  epsilon: double; isClosedPath: Boolean = true): TPaths64; overload;
-function SimplifyPath(const path: TPathD;
-  epsilon: double; isClosedPath: Boolean = true): TPathD; overload;
-function SimplifyPaths(const paths: TPathsD;
-  epsilon: double; isClosedPath: Boolean = true): TPathsD; overload;
-```
-
-*C++*
 
 ```cpp
 inline Path<T> SimplifyPath(const Path<T>& path, double epsilon,
@@ -24,21 +9,12 @@ inline Paths<T> SimplifyPaths(const Paths<T>& path, double epsilon,
  bool isClosedPath = true);
 ```
 
-*C#*
-
-```csharp
-public static Path64 SimplifyPath(Path64 path, double epsilon, bool isClosedPath = true);
-public static Paths64 SimplifyPaths(Paths64 path, double epsilon, bool isClosedPath = true);
-public static PathD SimplifyPath(PathD path, double epsilon, bool isClosedPath = true);
-public static PathsD SimplifyPaths(PathsD path, double epsilon, bool isClosedPath = true);
-```
-
 ![](images/rabbit_offset.svg)  
 This function removes vertices that are less than the specified `epsilon` distance from an imaginary line that passes through its 2 adjacent vertices. Logically, smaller epsilon values will be less aggressive in removing vertices than larger epsilon values.
 
 This function is strongly recommended before [**offsetting**](InflatePaths) (ie before inflating/shrinking) when paths may contain redundant segments. (See notes on redundant segments [here](ClipperOffset).) And removing redundant segments is especially important when offsetting paths that have themselves been offset.
 
-**C++ Code Sample:**
+**Example:**
 
 ```cpp
 #include "../../Clipper2Lib/clipper.h"

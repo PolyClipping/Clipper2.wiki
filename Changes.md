@@ -18,4 +18,4 @@ Tests were performed on PC with 64bit Windows OS, Intel i7 Quad core CPU, 16GB R
 
 ## See Also
 
-[Robustness](Robustness), [Clipper](Clipper-Unit), [PointD](PointD)
+[Robustness](Robustness), [clipper.h](Clipper-Unit), [PointD](PointD)

@@ -1,22 +1,6 @@
-<sub>[Home](Home) › [Clipper.Engine](Clipper-Engine-Unit) › [Clipper64](Clipper64) › Clipper64.Execute</sub>
+<sub>[Home](Home) › [clipper.engine.h](Clipper-Engine-Unit) › [Clipper64](Clipper64) › Clipper64.Execute</sub>
 
 # Clipper64.Execute
-
-*Delphi*
-
-```pascal
-function Execute(clipType: TClipType; fillRule: TFillRule): boolean; out solution: TPaths64;
-
- function Execute(clipType: TClipType; fillRule: TFillRule): boolean;
-    out solution: TPaths64; out openSolution: TPaths64;
-
- function Execute(clipType: TClipType; fillRule: TFillRule): boolean; var solution: TPolyTree64;
-
- function Execute(clipType: TClipType; fillRule: TFillRule): boolean;
-    var solution: TPolyTree64; out openSolution: TPaths64;
-```
-
-*C++*
 
 ```cpp
 bool Execute(ClipType clip_type, FillRule fill_rule, Paths64& solution);
@@ -28,20 +12,6 @@ bool Execute(Clip_type clipType, FillRule fill_rule, PolyTree64& solution);
 
 bool Execute(Clip_type clipType, FillRule fill_rule,
     PolyTree64& solution, Paths64& open_solution);
-```
-
-*C#*
-
-```csharp
-public bool Execute(ClipType clipType, FillRule fillRule, Paths64 solution);
-
-public bool Execute(ClipType clipType, FillRule fillRule,
-    Paths64 solution, Paths64 openSolution);
-
-public bool Execute(ClipType clipType, FillRule fillRule, PolyTree64 solution);
-
-public bool Execute(ClipType clipType, FillRule fillRule,
-    PolyTree64 solution, Paths64 openSolution);
 ```
 
 Once *subject* and *clip* paths have been assigned (via [**AddSubject**](Clipper64-AddSubject), [**AddOpenSubject**](Clipper64-AddOpenSubject) and [**AddClip**](Clipper64-AddClip) methods), **Execute** can then perform the specified clipping operation (intersection, union, difference or XOR).

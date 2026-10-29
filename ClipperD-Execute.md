@@ -1,22 +1,6 @@
-<sub>[Home](Home) › [Clipper.Engine](Clipper-Engine-Unit) › [ClipperD](ClipperD) › ClipperD.Execute</sub>
+<sub>[Home](Home) › [clipper.engine.h](Clipper-Engine-Unit) › [ClipperD](ClipperD) › ClipperD.Execute</sub>
 
 # ClipperD.Execute
-
-*Delphi*
-
-```pascal
-function Execute(clipType: TClipType; fillRule: TFillRule): boolean; out solution: TPathsD;
-
- function Execute(clipType: TClipType; fillRule: TFillRule): boolean;
-    out solution: TPathsD; out openSolution: TPathsD;
-
- function Execute(clipType: TClipType; fillRule: TFillRule): boolean; var solution: TPolyTreeD;
-
- function Execute(clipType: TClipType; fillRule: TFillRule): boolean;
-    var solution: TPolyTreeD; out openSolution: TPathsD;
-```
-
-*C++*
 
 ```cpp
 bool Execute(ClipType clip_type, FillRule fill_rule, PathsD& solution);
@@ -28,20 +12,6 @@ bool Execute(Clip_type clipType, FillRule fill_rule, PolyTreeD& solution);
 
 bool Execute(Clip_type clipType, FillRule fill_rule,
     PolyTreeD& solution, PathsD& open_solution);
-```
-
-*C#*
-
-```csharp
-public bool Execute(ClipType clipType, FillRule fillRule, PathsD solution);
-
-public bool Execute(ClipType clipType, FillRule fillRule,
-    PathsD solution, PathsD openSolution);
-
-public bool Execute(ClipType clipType, FillRule fillRule, PolyTreeD solution);
-
-public bool Execute(ClipType clipType, FillRule fillRule,
-    PolyTreeD solution, PathsD openSolution);
 ```
 
 Once *subject* and *clip* paths have been assigned (see [**AddSubject**](ClipperD-AddSubject), [**AddOpenSubject**](ClipperD-AddOpenSubject) and [**AddClip**](ClipperD-AddClip) methods), **Execute** can then perform the specified clipping operation (intersection, union, difference or XOR).

@@ -1,26 +1,10 @@
-<sub>[Home](Home) › [Clipper](Clipper-Unit) › RectClip</sub>
+<sub>[Home](Home) › [clipper.h](Clipper-Unit) › RectClip</sub>
 
 # RectClip
-
-*Delphi*
-
-```pascal
-function RectClip64(const rect: TRect64; const subjects: TPaths64): TPathsD;
-function RectClipD(const rect: TRectD; const subjects: TPathsD): TPathsD;
-```
-
-*C++*
 
 ```cpp
 Paths64 RectClip64(const Rect64 rect, const Paths64& subjects);
 PathsD RectClipD(const RectD rect, const PathsD& subjects);
-```
-
-*C#*
-
-```csharp
-public static Paths64 RectClip64(Rect64 rect, Paths64 subjects);
-public static PathsD RectClipD(RectD rect, PathsD subjects);
 ```
 
 As RectClip's name implies, clipping regions *must* be rectangular. And since these functions use a completely different clipping algorithm from the library's general purpose polygon clipper, they behave in a number of different ways too.

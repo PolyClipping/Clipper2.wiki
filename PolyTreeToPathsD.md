@@ -1,23 +1,9 @@
-<sub>[Home](Home) › [Clipper](Clipper-Unit) › PolyTreeToPathsD</sub>
+<sub>[Home](Home) › [clipper.h](Clipper-Unit) › PolyTreeToPathsD</sub>
 
 # PolyTreeToPathsD
 
-*Delphi*
-
-```pascal
-function PolyTreeToPathsD(PolyTree: TPolyTreeD): TPathsD;
-```
-
-*C++*
-
 ```cpp
 PathsD PolyTreeToPathsD(const PolyTreeD& polytree);
-```
-
-*C#*
-
-```csharp
-public static PathsD PolyTreeToPathsD(PolyTreeD polytree);
 ```
 
 ## See Also

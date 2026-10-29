@@ -1,4 +1,4 @@
-<sub>[Home](Home) › [Clipper.Engine](Clipper-Engine-Unit) › PolyTreeD</sub>
+<sub>[Home](Home) › [clipper.engine.h](Clipper-Engine-Unit) › PolyTreeD</sub>
 
 # PolyTreeD
 
@@ -22,16 +22,16 @@ A **PolyTreeD** object is a container for any number of **PolyPathD** child obje
 // create a very simple "subject" consisting of 
 // just 4 unnested polygons
 PathsD subject;
-subject.Add(MakePathD({10,10 40,10, 40,40, 10,40}));
-subject.Add(MakePathD({60,10 90,10, 90,40, 60,40}));
-subject.Add(MakePathD({10,60 40,60, 40,90, 10,90}));
-subject.Add(MakePathD({60,60 90,60, 90,90, 60,90}));
+subject.push_back(MakePathD({10,10, 40,10, 40,40, 10,40}));
+subject.push_back(MakePathD({60,10, 90,10, 90,40, 60,40}));
+subject.push_back(MakePathD({10,60, 40,60, 40,90, 10,90}));
+subject.push_back(MakePathD({60,60, 90,60, 90,90, 60,90}));
 
 // union "subject" and put the result into a polytree;
 PolyTreeD polytree;
 ClipperD cD;
 cD.AddSubject(subject);
-cD.Execute(ClipType.Union, FillRule.NonZero, polytree);
+cD.Execute(ClipType::Union, FillRule::NonZero, polytree);
 
 // display polytree and its structure ...
 ```
@@ -50,24 +50,24 @@ cD.Execute(ClipType.Union, FillRule.NonZero, polytree);
 // create "subject" consisting of multiple nested
 // polygon contours
 PathsD subject;
-subject.Add(MakePathD({0,0 100,0, 100,100, 0,100}));
+subject.push_back(MakePathD({0,0, 100,0, 100,100, 0,100}));
 // add several holes (note reversed orientation)
-subject.Add(MakePathD({10,10 10,30, 25,30, 25,10}));
-subject.Add(MakePathD({40,10 40,30, 55,30, 55,10}));
-subject.Add(MakePathD({70,10 70,30, 85,30, 85,10}));
-subject.Add(MakePathD({10,40 10,90, 90,90, 90,40}));
+subject.push_back(MakePathD({10,10, 10,30, 25,30, 25,10}));
+subject.push_back(MakePathD({40,10, 40,30, 55,30, 55,10}));
+subject.push_back(MakePathD({70,10, 70,30, 85,30, 85,10}));
+subject.push_back(MakePathD({10,40, 10,90, 90,90, 90,40}));
 // add 2 nested outer polygons inside one of the holes
-subject.Add(MakePathD({20,45 80,45, 80,75, 20,75}));
-subject.Add(MakePathD({20,80 80,80, 80,85, 20,85}));
+subject.push_back(MakePathD({20,45, 80,45, 80,75, 20,75}));
+subject.push_back(MakePathD({20,80, 80,80, 80,85, 20,85}));
 // and holes inside one of these nested polygons
-subject.Add(MakePathD("30,50, 30,70, 45,70, 45,50"));
-subject.Add(MakePathD("55,50, 55,70, 70,70, 70,50"));
+subject.push_back(MakePathD({30,50, 30,70, 45,70, 45,50}));;
+subject.push_back(MakePathD({55,50, 55,70, 70,70, 70,50}));;
 
 // union "subject" and put the result into a polytree;
 PolyTreeD polytree;
 ClipperD cD;
 cD.AddSubject(subject);
-cD.Execute(ClipType.Union, FillRule.NonZero, polytree);
+cD.Execute(ClipType::Union, FillRule::NonZero, polytree);
 
 // display polytree and its structure ...
 ```

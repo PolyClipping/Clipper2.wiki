@@ -1,23 +1,9 @@
-<sub>[Home](Home) › [Clipper.Offset](Clipper-Offset-Unit) › [ClipperOffset](ClipperOffset) › ClipperOffset.MiterLimit</sub>
+<sub>[Home](Home) › [clipper.offset.h](Clipper-Offset-Unit) › [ClipperOffset](ClipperOffset) › ClipperOffset.MiterLimit</sub>
 
 # ClipperOffset.MiterLimit
 
-*Delphi*
-
-```pascal
-property MiterLimit: double; //read and write
-```
-
-*C++*
-
 ```cpp
 double MiterLimit;
-```
-
-*C#*
-
-```csharp
-public double MiterLimit {get; set;}
 ```
 
 This property sets the maximum distance *in multiples of delta* that vertices can be offset from their original positions before squaring is applied. (Squaring truncates a miter by 'cutting it off' at 1 × delta distance from the original vertex.)

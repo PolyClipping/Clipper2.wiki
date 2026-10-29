@@ -1,23 +1,9 @@
-<sub>[Home](Home) › [Clipper](Clipper-Unit) › Paths64</sub>
+<sub>[Home](Home) › [clipper.h](Clipper-Unit) › Paths64</sub>
 
 # Paths64
 
-*Delphi*
-
-```pascal
-TPaths = array of TPath64;
-```
-
-*C++*
-
 ```cpp
 typedef std::vector< Path64 > Paths64;
-```
-
-*C#*
-
-```csharp
-using Paths64 = List<List< Point64 >>;
 ```
 
 `Paths64` represent one or more [Path64](Path64) structures. While a single path can represent a simple polygon, multiple paths are usually required to define complex polygons that contain one or more holes.

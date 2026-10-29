@@ -1,11 +1,11 @@
-<sub>[Home](Home) › Clipper.RectClip</sub>
+<sub>[Home](Home) › clipper.rectclip.h</sub>
 
-# Clipper.RectClip
+# clipper.rectclip.h
 
-This unit contains the code that implements the [**RectClip64**](RectClip), [**RectClipD**](RectClip), [**RectClipLines64**](RectClipLines), and the [**RectClipLinesD**](RectClipLines) functions found in the [**Clipper**](Clipper-Unit) Unit.
+This header contains the code that implements the [**RectClip64**](RectClip), [**RectClipD**](RectClip), [**RectClipLines64**](RectClipLines), and the [**RectClipLinesD**](RectClipLines) functions found in [**clipper.h**](Clipper-Unit).
 
 .
 
 ## See Also
 
-[Clipper](Clipper-Unit), [RectClip](RectClip), [RectClipLines](RectClipLines)
+[clipper.h](Clipper-Unit), [RectClip](RectClip), [RectClipLines](RectClipLines)

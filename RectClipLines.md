@@ -1,26 +1,10 @@
-<sub>[Home](Home) › [Clipper](Clipper-Unit) › RectClipLines</sub>
+<sub>[Home](Home) › [clipper.h](Clipper-Unit) › RectClipLines</sub>
 
 # RectClipLines
-
-*Delphi*
-
-```pascal
-function RectClipLines64(const rect: TRect64; const subjects: TPaths64): TPathsD;
-function RectClipLinesD(const rect: TRectD; const subjects: TPathsD): TPathsD;
-```
-
-*C++*
 
 ```cpp
 Paths64 RectClipLines64(const Rect64 rect, const Paths64& subjects);
 PathsD RectClipLinesD(const RectD rect, const PathsD& subjects);
-```
-
-*C#*
-
-```csharp
-public static Paths64 RectClipLines64(Rect64 rect, Paths64 subjects);
-public static PathsD RectClipLinesD(RectD rect, PathsD subjects);
 ```
 
 **RectClipLines64** and **RectClipLinesD** *intersect* open subject paths (polylines) with the specified *rectangular* clipping region.

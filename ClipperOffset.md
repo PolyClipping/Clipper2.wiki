@@ -1,10 +1,10 @@
-<sub>[Home](Home) › [Clipper.Offset](Clipper-Offset-Unit) › ClipperOffset</sub>
+<sub>[Home](Home) › [clipper.offset.h](Clipper-Offset-Unit) › ClipperOffset</sub>
 
 # ClipperOffset
 
 Geometric **offsetting** refers to the process of creating [**parallel curves**](https://en.wikipedia.org/wiki/Parallel_curve) that are offset a specified distance from their primary curves.
 
-The ClipperOffset class manages the process of offsetting (inflating/deflating) both open and closed paths using a number of different join types and end types. The library user will rarely need to access this unit directly since it will generally be easier to use the [**InflatePaths**](InflatePaths) function when doing polygon offsetting.
+The ClipperOffset class manages the process of offsetting (inflating/deflating) both open and closed paths using a number of different join types and end types. The library user will rarely need to access this header directly since it will generally be easier to use the [**InflatePaths**](InflatePaths) function when doing polygon offsetting.
 
 <a id="notes"></a> **Notes:**
 
@@ -12,9 +12,9 @@ The ClipperOffset class manages the process of offsetting (inflating/deflating) 
 
 2.  You cannot offset *open* paths (polylines) with negative deltas because it's not possible to contract/shrink open paths.
 
-3.  When offsetting, it's important not to confuse **[EndType](EndType).Polygon** with **EndType.Joined**.  
-    **EndType.Polygon** should be used when offsetting polygons (*closed* paths).  
-    **EndType.Joined** should be used with polylines (*open* paths).  
+3.  When offsetting, it's important not to confuse **[EndType](EndType)::Polygon** with **EndType::Joined**.  
+    **EndType::Polygon** should be used when offsetting polygons (*closed* paths).  
+    **EndType::Joined** should be used with polylines (*open* paths).  
     ![](images/offset_polygon.svg) ![](images/offset_joined.svg)
 
 4.  Offsetting should **not** be performed on **intersecting closed paths**, as doing so will almost always produce undesirable results.
@@ -56,7 +56,7 @@ The ClipperOffset class manages the process of offsetting (inflating/deflating) 
 
 10. Paths often contain redundant segments that don't contribute to path shape. These segments are either extremely short (\< 2 units), or extremely short relative to their adjacent segments. *These redundant segments not only slow down offsetting, but they can cause unexpected blemishes in offset solutions (see an example [here](https://github.com/AngusJohnson/Clipper2/issues/934)). So redundant segments should be removed before offsetting (see [**SimplifyPaths**](SimplifyPaths)), and between offsetting operations too.* (Why aren't redundant segments removed as part of the offset procedure? Because users don't want that additional overhead when they know their paths are free of redundant segments.)
 
-**C++ Example:**
+**Example:**
 
 ```cpp
 #include "clipper2/clipper.h"  

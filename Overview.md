@@ -10,7 +10,7 @@ Copyright © 2010-2025
 
 ## Summary:
 
-[**Clipper2**](Home) is an **open source freeware** software library (written in **C++**, **C#** and **Delphi Pascal**) that performs line and polygon [**clipping**](ClipType), [**offsetting**](ClipperOffset) and [**triangulating**](Triangulate).
+[**Clipper2**](Home) is an **open source freeware** software library (written in **C++**) that performs line and polygon [**clipping**](ClipType), [**offsetting**](ClipperOffset) and [**triangulating**](Triangulate).
 
 **Clipper2** is a major update of my original [**Clipper**](https://sourceforge.net/projects/polyclipping/) library which I'm now calling **Clipper1**. Clipper1 was written 15 years ago and while it still works very well, Clipper2 is just [better](Changes). And Clipper2 has all the features of Clipper1 (plus more) that sets Clipper apart from other polygon clipping libraries, including:
 
@@ -22,13 +22,9 @@ Copyright © 2010-2025
 
 ## Source Code and Compilers:
 
-The **Clipper** library is maintained in three programming languages: **C++**, **C#** and **Delphi Pascal**. (While I do most of the library's development in Delphi, I've made a habit of translating it into **C++** and **C#** as a way of developing my skills in these languages too. And as a side benefit, I often find bugs while making these translations.)
+The **Clipper** library is written in **C++** and requires **C++17**.
 
-The C++ code also contains a [**header file**](https://github.com/PolyClipping/Clipper2/blob/main/CPP/Clipper2Lib/include/clipper2/clipper.export.h) that exports virtually all of the library's features via simple functions. So by compiling this header into a [**DLL**](https://github.com/PolyClipping/Clipper2/releases) or shared object, the library can be accessed by almost **any programming language**. And when performance is critical, Delphi and C# users may even prefer accessing the library this way since it'll be faster than the C# or Delphi compiled code (see chart [here](Changes)).
-
-- Delphi: compiles with any version of Delphi back to **Delphi 7**.
-- C#: core library uses **Standard Library 2.0** but the sample code uses .NET5
-- C++: requires **C++17** but could easily be modified to C++11.
+The library also contains a [**header file**](https://github.com/PolyClipping/Clipper2/blob/main/CPP/Clipper2Lib/include/clipper2/clipper.export.h) that exports virtually all of the library's features via simple functions. So by compiling this header into a [**DLL**](https://github.com/PolyClipping/Clipper2/releases) or shared object, the library can be accessed by almost **any programming language**.
 
 ## Download:
 
@@ -92,13 +88,13 @@ Unlike closed path clipping, there's not always an obvious or *right* way to cli
 
 ## Adding user-defined data to clipping paths:
 
-With regard to clipping solutions, occasionally users will need to assign user-defined data to vertices, including those created at path intersections. To facilitate this, the pre-processor directive [**USINGZ**](USINGZ) can be set that adds an `Int64` `Z` member to vertex definitions (see [**Point64**](Point64) and [**PointD**](PointD)). `Z` values can then be assigned to vertices prior to clipping, and during clipping with newly created vertices at points of intersection (ie via a user-defined [**ZCallback**](Clipper64-ZCallback) function). Note however, that these `Z` values are **user defined** values and shouldn't be confused with 3D geometries and 3D coordinates.)
+With regard to clipping solutions, occasionally users will need to assign user-defined data to vertices, including those created at path intersections. To facilitate this, the pre-processor directive [**USINGZ**](USINGZ) can be set that adds an `int64_t` `Z` member to vertex definitions (see [**Point64**](Point64) and [**PointD**](PointD)). `Z` values can then be assigned to vertices prior to clipping, and during clipping with newly created vertices at points of intersection (ie via a user-defined [**ZCallback**](Clipper64-ZCallback) function). Note however, that these `Z` values are **user defined** values and shouldn't be confused with 3D geometries and 3D coordinates.)
 
 ## Polygon Offsetting:
 
 ![](images/rabbit_offset.svg) Geometric **offsetting** refers to the process of creating [**parallel curves**](https://en.wikipedia.org/wiki/Parallel_curve) that are offset a specified distance from their starting positions.
 
-While all offsetting is performed by the [**ClipperOffset**](ClipperOffset) class in the [**Clipper.Offset**](Clipper-Offset-Unit) unit, the complexities of constructing and using this class can usually be avoided by using instead the [**InflatePaths**](InflatePaths) function in the [**Clipper**](Clipper-Unit) unit. This function can both inflate and shrink polygons (using positive and negative offsets respectively). Offsetting can be performed using a number of [**JoinTypes**](JoinType) and [**EndTypes**](EndType). While both open paths and closed paths can be offset, logically only closed paths can be shrunk (ie with negative offsets).
+While all offsetting is performed by the [**ClipperOffset**](ClipperOffset) class in [**clipper.offset.h**](Clipper-Offset-Unit), the complexities of constructing and using this class can usually be avoided by using instead the [**InflatePaths**](InflatePaths) function in [**clipper.h**](Clipper-Unit). This function can both inflate and shrink polygons (using positive and negative offsets respectively). Offsetting can be performed using a number of [**JoinTypes**](JoinType) and [**EndTypes**](EndType). While both open paths and closed paths can be offset, logically only closed paths can be shrunk (ie with negative offsets).
 
 Note: Offsetting shouldn't be confused with the process of polygon [**translation**](https://en.wikipedia.org/wiki/Translation_(geometry)).
 
@@ -112,4 +108,4 @@ The paper titled ["Polygon Offsetting by Computing Winding Numbers"](https://mcm
 
 ## See Also
 
-[**Index**](Home), [Changes](Changes), [License](License), [Clipper64](Clipper64), [Clipper64.PreserveCollinear](Clipper64-PreserveCollinear), [Clipper64.ReverseSolution](Clipper64-ReverseSolution), [Clipper64.ZCallback](Clipper64-ZCallback), [Clipper.Offset](Clipper-Offset-Unit), [ClipperOffset](ClipperOffset), [Clipper](Clipper-Unit), [InflatePaths](InflatePaths), [IsPositive](IsPositive), [Triangulate](Triangulate), [ClipType](ClipType), [EndType](EndType), [FillRule](FillRule), [JoinType](JoinType), [Point64](Point64), [PointD](PointD), [USINGZ](USINGZ)
+[**Index**](Home), [Changes](Changes), [License](License), [Clipper64](Clipper64), [Clipper64.PreserveCollinear](Clipper64-PreserveCollinear), [Clipper64.ReverseSolution](Clipper64-ReverseSolution), [Clipper64.ZCallback](Clipper64-ZCallback), [clipper.offset.h](Clipper-Offset-Unit), [ClipperOffset](ClipperOffset), [clipper.h](Clipper-Unit), [InflatePaths](InflatePaths), [IsPositive](IsPositive), [Triangulate](Triangulate), [ClipType](ClipType), [EndType](EndType), [FillRule](FillRule), [JoinType](JoinType), [Point64](Point64), [PointD](PointD), [USINGZ](USINGZ)

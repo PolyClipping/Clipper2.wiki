@@ -1,31 +1,15 @@
-<sub>[Home](Home) › [Clipper.Offset](Clipper-Offset-Unit) › [ClipperOffset](ClipperOffset) › ClipperOffset.Execute</sub>
+<sub>[Home](Home) › [clipper.offset.h](Clipper-Offset-Unit) › [ClipperOffset](ClipperOffset) › ClipperOffset.Execute</sub>
 
 # ClipperOffset.Execute
-
-*Delphi*
-
-```pascal
-procedure Execute(delta: double; out solution: TPaths64); overload;
-procedure Execute(delta: double; polytree: TPolyTree64); overload;
-```
-
-*C++*
 
 ```cpp
 void Execute(double delta, Paths64& paths);
 void Execute(double delta, PolyTree64& polytree);
 ```
 
-*C#*
-
-```csharp
-public void Execute(double delta, Paths64 paths);
-public void Execute(double delta, PolyTree64 polytree);
-```
-
 With closed paths (polygons), a positive `delta` specifies how much outer polygon contours will expand and how much inner "hole" contours will contract (and the converse with negative deltas).
 
-With open paths (polylines) including [**EndType.Joined**](EndType), `delta` specifies the **width** of the inflated line.
+With open paths (polylines) including [**EndType::Joined**](EndType), `delta` specifies the **width** of the inflated line.
 
 `Execute` can also be called multiple times (using different deltas).
 

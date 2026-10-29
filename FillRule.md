@@ -1,23 +1,9 @@
-<sub>[Home](Home) › [Clipper](Clipper-Unit) › FillRule</sub>
+<sub>[Home](Home) › [clipper.h](Clipper-Unit) › FillRule</sub>
 
 # FillRule
 
-*Delphi*
-
-```pascal
-type TFillRule = (EvenOdd, NonZero, Positive, Negative);
-```
-
-*C++*
-
 ```cpp
 enum FillRule {EvenOdd, NonZero, Positive, Negative};
-```
-
-*C#*
-
-```csharp
-public enum FillRule {EvenOdd, NonZero, Positive, Negative};
 ```
 
 Complex polygons are defined by one or more closed paths that set both outer and inner polygon boundaries. But only portions of these paths (or 'contours') may be setting polygon boundaries, so crossing a path may or may not mean entering or exiting a 'filled' polygon region. For this reason complex polygons require *filling rules* that define which polygon sub-regions will be considered inside a given polygon, and which sub-regions will not.

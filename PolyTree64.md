@@ -1,4 +1,4 @@
-<sub>[Home](Home) › [Clipper.Engine](Clipper-Engine-Unit) › PolyTree64</sub>
+<sub>[Home](Home) › [clipper.engine.h](Clipper-Engine-Unit) › PolyTree64</sub>
 
 # PolyTree64
 
@@ -22,16 +22,16 @@ A **PolyTree64** object is a container for any number of **PolyPath64** child ob
 // create a very simple "subject" consisting of 
 // just 4 unnested polygons
 Paths64 subject;
-subject.Add(MakePath({10,10 40,10, 40,40, 10,40}));
-subject.Add(MakePath({60,10 90,10, 90,40, 60,40}));
-subject.Add(MakePath({10,60 40,60, 40,90, 10,90}));
-subject.Add(MakePath({60,60 90,60, 90,90, 60,90}));
+subject.push_back(MakePath({10,10, 40,10, 40,40, 10,40}));
+subject.push_back(MakePath({60,10, 90,10, 90,40, 60,40}));
+subject.push_back(MakePath({10,60, 40,60, 40,90, 10,90}));
+subject.push_back(MakePath({60,60, 90,60, 90,90, 60,90}));
 
 // union "subject" and put the result into a polytree;
 PolyTree64 polytree;
 Clipper64 c64;
 c64.AddSubject(subject);
-c64.Execute(ClipType.Union, FillRule.NonZero, polytree);
+c64.Execute(ClipType::Union, FillRule::NonZero, polytree);
 
 // display polytree and its structure ...
 ```
@@ -50,24 +50,24 @@ c64.Execute(ClipType.Union, FillRule.NonZero, polytree);
 // create "subject" consisting of multiple nested
 // polygon contours
 Paths64 subject;
-subject.Add(MakePath({0,0 100,0, 100,100, 0,100}));
+subject.push_back(MakePath({0,0, 100,0, 100,100, 0,100}));
 // add several holes (note reversed orientation)
-subject.Add(MakePath({10,10 10,30, 25,30, 25,10}));
-subject.Add(MakePath({40,10 40,30, 55,30, 55,10}));
-subject.Add(MakePath({70,10 70,30, 85,30, 85,10}));
-subject.Add(MakePath({10,40 10,90, 90,90, 90,40}));
+subject.push_back(MakePath({10,10, 10,30, 25,30, 25,10}));
+subject.push_back(MakePath({40,10, 40,30, 55,30, 55,10}));
+subject.push_back(MakePath({70,10, 70,30, 85,30, 85,10}));
+subject.push_back(MakePath({10,40, 10,90, 90,90, 90,40}));
 // add 2 nested outer polygons inside one of the holes
-subject.Add(MakePath({20,45 80,45, 80,75, 20,75}));
-subject.Add(MakePath({20,80 80,80, 80,85, 20,85}));
+subject.push_back(MakePath({20,45, 80,45, 80,75, 20,75}));
+subject.push_back(MakePath({20,80, 80,80, 80,85, 20,85}));
 // and holes inside one of these nested polygons
-subject.Add(MakePath({30,50, 30,70, 45,70, 45,50}));
-subject.Add(MakePath({55,50, 55,70, 70,70, 70,50}));
+subject.push_back(MakePath({30,50, 30,70, 45,70, 45,50}));
+subject.push_back(MakePath({55,50, 55,70, 70,70, 70,50}));
 
 // union "subject" and put the result into a polytree;
 PolyTree64 polytree;
 Clipper64 c64;
 c64.AddSubject(subject);
-c64.Execute(ClipType.Union, FillRule.NonZero, polytree);
+c64.Execute(ClipType::Union, FillRule::NonZero, polytree);
 
 // display polytree and its structure ...
 ```

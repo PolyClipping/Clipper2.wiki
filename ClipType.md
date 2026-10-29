@@ -1,23 +1,9 @@
-<sub>[Home](Home) › [Clipper](Clipper-Unit) › ClipType</sub>
+<sub>[Home](Home) › [clipper.h](Clipper-Unit) › ClipType</sub>
 
 # ClipType
 
-*Delphi*
-
-```pascal
-type TClipType = (ctIntersection, ctUnion, ctDifference, ctXor);
-```
-
-*C++*
-
 ```cpp
 enum ClipType { Intersection, Union, Difference, Xor };
-```
-
-*C#*
-
-```csharp
-public enum ClipType { Intersection, Union, Difference, Xor };
 ```
 
 There are four boolean operations:

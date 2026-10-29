@@ -1,23 +1,9 @@
-<sub>[Home](Home) › [Clipper.Offset](Clipper-Offset-Unit) › [ClipperOffset](ClipperOffset) › ClipperOffset.ArcTolerance</sub>
+<sub>[Home](Home) › [clipper.offset.h](Clipper-Offset-Unit) › [ClipperOffset](ClipperOffset) › ClipperOffset.ArcTolerance</sub>
 
 # ClipperOffset.ArcTolerance
 
-*Delphi*
-
-```pascal
-property ArcTolerance: double; //read and write
-```
-
-*C++*
-
 ```cpp
 double ArcTolerance;
-```
-
-*C#*
-
-```csharp
-public double ArcTolerance {get; set;}
 ```
 
 ArcTolerance is only relevant when offsetting with [**JoinType**](JoinType).Round and / or [**EndType**](EndType).Round (see [**ClipperOffset.AddPath**](ClipperOffset-AddPath) and [**ClipperOffset.AddPaths**](ClipperOffset-AddPaths)).

@@ -1,23 +1,9 @@
-<sub>[Home](Home) › [Clipper.Offset](Clipper-Offset-Unit) › [ClipperOffset](ClipperOffset) › ClipperOffset.AddPaths</sub>
+<sub>[Home](Home) › [clipper.offset.h](Clipper-Offset-Unit) › [ClipperOffset](ClipperOffset) › ClipperOffset.AddPaths</sub>
 
 # ClipperOffset.AddPaths
 
-*Delphi*
-
-```pascal
-procedure AddPaths(const Paths: TPaths64; JoinType: TJoinType; EndType: TEndType);
-```
-
-*C++*
-
 ```cpp
 void AddPaths(const Paths64& paths, JoinType jointype, EndType endtype);
-```
-
-*C#*
-
-```csharp
-public void AddPaths(Paths64 paths, JoinType jointype, EndType endtype);
 ```
 
 Adds [**Paths64**](Paths64) to a ClipperOffset object in preparation for offsetting.

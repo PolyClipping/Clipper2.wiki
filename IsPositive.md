@@ -1,23 +1,9 @@
-<sub>[Home](Home) › [Clipper](Clipper-Unit) › IsPositive</sub>
+<sub>[Home](Home) › [clipper.h](Clipper-Unit) › IsPositive</sub>
 
 # IsPositive
 
-*Delphi*
-
-```pascal
-function IsPositive(const pts: TPath64): Boolean;
-```
-
-*C++*
-
 ```cpp
 bool IsPositive(const Path64 &poly);
-```
-
-*C#*
-
-```csharp
-public static bool IsPositive(Path64 poly);
 ```
 
 This function assesses the winding orientation of closed paths.

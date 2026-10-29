@@ -1,11 +1,11 @@
-<sub>[Home](Home) › Clipper.Triangulation</sub>
+<sub>[Home](Home) › clipper.triangulation.h</sub>
 
-# Clipper.Triangulation
+# clipper.triangulation.h
 
-This unit contains the code that performs [**Constrained Delaunay Triangulation**](https://en.wikipedia.org/wiki/Constrained_Delaunay_triangulation). This functionality is exposed by the [**Triangulate**](Triangulate) functions in the [**Clipper Unit**](Clipper-Unit).
+This header contains the code that performs [**Constrained Delaunay Triangulation**](https://en.wikipedia.org/wiki/Constrained_Delaunay_triangulation). This functionality is exposed by the [**Triangulate**](Triangulate) functions in [**clipper.h**](Clipper-Unit).
 
 ![](images/coral3.svg)  ![](images/coral3_t.svg)
 
 ## See Also
 
-[Clipper](Clipper-Unit), [Triangulate](Triangulate)
+[clipper.h](Clipper-Unit), [Triangulate](Triangulate)

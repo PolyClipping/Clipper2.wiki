@@ -1,23 +1,9 @@
-<sub>[Home](Home) › [Clipper](Clipper-Unit) › PathsD</sub>
+<sub>[Home](Home) › [clipper.h](Clipper-Unit) › PathsD</sub>
 
 # PathsD
 
-*Delphi*
-
-```pascal
-TPaths = array of TPathD;
-```
-
-*C++*
-
 ```cpp
 typedef std::vector< PathD > PathsD;
-```
-
-*C#*
-
-```csharp
-using PathsD = List<List< PointD >>;
 ```
 
 `PathsD` represent one or more [PathD](PathD) structures. While a single path can represent a simple polygon, multiple paths are usually required to define complex polygons that contain one or more holes.

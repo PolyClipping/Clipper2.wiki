@@ -1,5 +1,5 @@
-<sub>[Home](Home) › Clipper.Core</sub>
+<sub>[Home](Home) › clipper.core.h</sub>
 
-# Clipper.Core
+# clipper.core.h
 
-This unit is used internally by the Clipper2 library, and is unlikely to be directly of use to most library users. Nevertheless, it does contain some functions that may be useful to some.
+This header is used internally by the Clipper2 library, and is unlikely to be directly of use to most library users. Nevertheless, it does contain some functions that may be useful to some.
