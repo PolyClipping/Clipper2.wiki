@@ -58,6 +58,8 @@ The ClipperOffset class manages the process of offsetting (inflating/deflating) 
 
 11. When the absolute value of `delta` is less than 0.5 (in integer units, so after scaling for [**InflatePaths**](InflatePaths) with PathsD), open paths return nothing. Closed paths aren't offset, but they still go through the orientation rule of note 6 and the final union, so overlapping polygons merge.
 
+12. When closed paths shrink (−2<sup>44</sup> \< delta ≤ −0.5), some corners are emitted as the single point where their two offset edges cross. A corner qualifies when the path turns there toward the side to which its edges are offset, by an angle θ of at most 90° with |delta| × (1 − cos θ) \< 2, so that each offset edge ends less than two units from the other offset edge's line. Please note that the corner and its two neighbors also need coordinates small enough for a double to place the crossing within a unit. A qualifying corner needs a reach of |delta × sin θ| + 1 units along each of its edges, and any other corner needs none. It uses the crossing only when each of its edges is at least as long as the sum of the reaches at that edge's two ends. This avoids the edges one or two units long that rounding the usual join can leave at such a corner. It applies to every join type, but not when a delta callback is assigned. The crossing rounds differently from the points it replaces.  This means that a shape shrunk past its own width can leave a sliver about a unit wide when it should have vanished. Under [**USINGZ**](USINGZ) the crossing keeps its input vertex's z.
+
 **Example:**
 
 ```cpp
