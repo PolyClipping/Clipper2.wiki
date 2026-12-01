@@ -91,10 +91,10 @@ int main()
 | Methods                                  | Properties                                         |
 |------------------------------------------|----------------------------------------------------|
 | [AddPath](ClipperOffset-AddPath)         | [ArcTolerance](ClipperOffset-ArcTolerance)         |
-| [AddPaths](ClipperOffset-AddPaths)       | [MiterLimit](ClipperOffset-MiterLimit)             |
-| [Clear](ClipperOffset-Clear)             | [NonNegativeInput](ClipperOffset-NonNegativeInput) |
-| [Constructor](ClipperOffset-Constructor) | [ReverseSolution](ClipperOffset-ReverseSolution)   |
-| [Execute](ClipperOffset-Execute)         |                                                    |
+| [AddPaths](ClipperOffset-AddPaths)       | [ClampToRange](ClipperOffset-ClampToRange)         |
+| [Clear](ClipperOffset-Clear)             | [MiterLimit](ClipperOffset-MiterLimit)             |
+| [Constructor](ClipperOffset-Constructor) | [NonNegativeInput](ClipperOffset-NonNegativeInput) |
+| [Execute](ClipperOffset-Execute)         | [ReverseSolution](ClipperOffset-ReverseSolution)   |
 
 ## See Also
 
