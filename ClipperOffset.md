@@ -10,7 +10,7 @@ The ClipperOffset class manages the process of offsetting (inflating/deflating) 
 
 1.  When offsetting *closed* paths (polygons), a positive offset `delta` specifies how much outer polygon contours will expand and how much inner "hole" contours will contract. The converse occurs with negative deltas. (Outer polygons should all have the same winding orientation, and holes should have the opposite orientation.)
 
-2.  You cannot offset *open* paths (polylines) with negative deltas because it's not possible to contract/shrink open paths.
+2.  You cannot shrink *open* paths (polylines). The magnitude of `delta` sets how far they're offset on each side.
 
 3.  When offsetting, it's important not to confuse **[EndType](EndType)::Polygon** with **EndType::Joined**.  
     **EndType::Polygon** should be used when offsetting polygons (*closed* paths).  
@@ -46,15 +46,17 @@ The ClipperOffset class manages the process of offsetting (inflating/deflating) 
 
     ![](images/offset_good.svg)
 
-6.  When offsetting closed paths (polygons), the **winding direction** of paths in the solution will match that of the paths prior to offsetting. Because of this, polygons with hole regions should comply with [**NonZero filling**](FillRule).
+6.  When offsetting closed paths (polygons), the closed path with the largest area in each [**AddPaths**](ClipperOffset-AddPaths) group sets that group's orientation, and paths wound the other way are its holes. If the innermost path of another group that encloses the group's largest path is a larger, oppositely wound outer, the group's outer and hole roles swap. A group inside a hole therefore stays an island. A hole is dropped unless an outer at least as large has one of the hole's vertices strictly inside, or all of the hole's vertices lie on that outer's boundary. Whatever the input's orientation, outer polygons in the solution have [**Positive**](IsPositive) orientation and holes have negative orientation, unless [**ReverseSolution**](ClipperOffset-ReverseSolution) is set. (In version 2.0.1 the first polygon group decided the solution's orientation.)
 
-7.  When offsetting open paths (polylines), the solutions will always have [**Positive**](IsPositive) **orientation**.
+7.  When offsetting open paths (polylines), the solutions follow the same orientation rule as note 6, including **ReverseSolution**.
 
 8.  Path **order** following offsetting very likely *won't* match path order prior to offsetting.
 
 9.  While the `ClipperOffset` class itself won't accept paths with floating point coordinates, the [**InflatePaths**](InflatePaths) function that encapsulates the functionality of this class will accept paths with floating point coordinates. (The float-integer conversions will be performed by the InflatePaths function.)
 
 10. Paths often contain redundant segments that don't contribute to path shape. These segments are either extremely short (\< 2 units), or extremely short relative to their adjacent segments. *These redundant segments not only slow down offsetting, but they can cause unexpected blemishes in offset solutions (see an example [here](https://github.com/AngusJohnson/Clipper2/issues/934)). So redundant segments should be removed before offsetting (see [**SimplifyPaths**](SimplifyPaths)), and between offsetting operations too.* (Why aren't redundant segments removed as part of the offset procedure? Because users don't want that additional overhead when they know their paths are free of redundant segments.)
+
+11. When the absolute value of `delta` is less than 0.5 (in integer units, so after scaling for [**InflatePaths**](InflatePaths) with PathsD), open paths return nothing. Closed paths aren't offset, but they still go through the orientation rule of note 6 and the final union, so overlapping polygons merge.
 
 **Example:**
 
@@ -84,13 +86,13 @@ int main()
 
 ## Reference
 
-| Methods                                  | Properties                                       |
-|------------------------------------------|--------------------------------------------------|
-| [AddPath](ClipperOffset-AddPath)         | [ArcTolerance](ClipperOffset-ArcTolerance)       |
-| [AddPaths](ClipperOffset-AddPaths)       | [MiterLimit](ClipperOffset-MiterLimit)           |
-| [Clear](ClipperOffset-Clear)             | [ReverseSolution](ClipperOffset-ReverseSolution) |
-| [Constructor](ClipperOffset-Constructor) |                                                  |
-| [Execute](ClipperOffset-Execute)         |                                                  |
+| Methods                                  | Properties                                         |
+|------------------------------------------|----------------------------------------------------|
+| [AddPath](ClipperOffset-AddPath)         | [ArcTolerance](ClipperOffset-ArcTolerance)         |
+| [AddPaths](ClipperOffset-AddPaths)       | [MiterLimit](ClipperOffset-MiterLimit)             |
+| [Clear](ClipperOffset-Clear)             | [NonNegativeInput](ClipperOffset-NonNegativeInput) |
+| [Constructor](ClipperOffset-Constructor) | [ReverseSolution](ClipperOffset-ReverseSolution)   |
+| [Execute](ClipperOffset-Execute)         |                                                    |
 
 ## See Also
 

@@ -9,7 +9,7 @@ void Execute(double delta, PolyTree64& polytree);
 
 With closed paths (polygons), a positive `delta` specifies how much outer polygon contours will expand and how much inner "hole" contours will contract (and the converse with negative deltas).
 
-With open paths (polylines) including [**EndType::Joined**](EndType), `delta` specifies the **width** of the inflated line.
+With open paths (polylines) including [**EndType::Joined**](EndType), each side is offset by the magnitude of `delta`, so the inflated line is twice as **wide** as that.
 
 `Execute` can also be called multiple times (using different deltas).
 

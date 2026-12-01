@@ -1,6 +1,6 @@
-<sub>[Home](Home) › Clipper2 - Polygon Clipping Offsetting &amp; Triangulating</sub>
+<sub>[Home](Home) › Clipper2 - Polygon Clipping &amp; Offsetting</sub>
 
-# Clipper2 - Polygon Clipping Offsetting & Triangulating
+# Clipper2 - Polygon Clipping & Offsetting
 
 ## Author & copyright:
 
@@ -10,13 +10,13 @@ Copyright © 2010-2025
 
 ## Summary:
 
-[**Clipper2**](Home) is an **open source freeware** software library (written in **C++**) that performs line and polygon [**clipping**](ClipType), [**offsetting**](ClipperOffset) and [**triangulating**](Triangulate).
+[**Clipper2**](Home) is an **open source freeware** software library (written in **C++**) that performs line and polygon [**clipping**](ClipType) and [**offsetting**](ClipperOffset).
 
 **Clipper2** is a major update of my original [**Clipper**](https://sourceforge.net/projects/polyclipping/) library which I'm now calling **Clipper1**. Clipper1 was written 15 years ago and while it still works very well, Clipper2 is just [better](Changes). And Clipper2 has all the features of Clipper1 (plus more) that sets Clipper apart from other polygon clipping libraries, including:
 
 - being able to clip complex self-intersecting polygons
 - support polygons with multiple filling rules (EvenOdd, NonZero, Positive, Negative)
-- performing polygon offsetting and triangulating
+- performing polygon offsetting
 - is numerically robust, and
 - is free to use in both freeware and commercial applications
 
@@ -108,4 +108,4 @@ The paper titled ["Polygon Offsetting by Computing Winding Numbers"](https://mcm
 
 ## See Also
 
-[**Index**](Home), [Changes](Changes), [License](License), [Clipper64](Clipper64), [Clipper64.PreserveCollinear](Clipper64-PreserveCollinear), [Clipper64.ReverseSolution](Clipper64-ReverseSolution), [Clipper64.ZCallback](Clipper64-ZCallback), [clipper.offset.h](Clipper-Offset-Unit), [ClipperOffset](ClipperOffset), [clipper.h](Clipper-Unit), [InflatePaths](InflatePaths), [IsPositive](IsPositive), [Triangulate](Triangulate), [ClipType](ClipType), [EndType](EndType), [FillRule](FillRule), [JoinType](JoinType), [Point64](Point64), [PointD](PointD), [USINGZ](USINGZ)
+[**Index**](Home), [Changes](Changes), [License](License), [Clipper64](Clipper64), [Clipper64.PreserveCollinear](Clipper64-PreserveCollinear), [Clipper64.ReverseSolution](Clipper64-ReverseSolution), [Clipper64.ZCallback](Clipper64-ZCallback), [clipper.offset.h](Clipper-Offset-Unit), [ClipperOffset](ClipperOffset), [clipper.h](Clipper-Unit), [InflatePaths](InflatePaths), [IsPositive](IsPositive), [ClipType](ClipType), [EndType](EndType), [FillRule](FillRule), [JoinType](JoinType), [Point64](Point64), [PointD](PointD), [USINGZ](USINGZ)

@@ -20,8 +20,10 @@ These functions encapsulate most of the features of [**ClipperOffset**](ClipperO
 | joinType     | See [**JoinType**](JoinType).                                                                                      |
 | endType      | See [**EndType**](EndType).                                                                                        |
 | miterLimit   | See [**ClipperOffset.MiterLimit**](ClipperOffset-MiterLimit).                                                      |
-| precision    | The number of decimal places of precision to consider when `paths` is type `PathsD`. (Maximum is 8 decimal places) |
+| precision    | The number of decimal places of precision to consider when `paths` is type `PathsD`. (Maximum is CLIPPER2_MAX_DECIMAL_PRECISION, 8 by default) |
 | arcTolerance | See [**ClipperOffset.ArcTolerance**](ClipperOffset-ArcTolerance).                                                  |
+
+Outer polygons in the solution always have [**Positive**](IsPositive) orientation, whatever the input's orientation. A `delta` of 0 no longer returns `paths` unchanged.  PathsD coordinates are rounded to `precision` even at zero delta.  Open paths come back empty if the magnitude of `delta` is under 0.5 (after scaling by 10<sup>precision</sup> for PathsD).  Even at those small deltas, closed paths go through the same orientation rule and final union as any other offset (see [**ClipperOffset**](ClipperOffset#notes) note 11).
 
 ```cpp
 #include "clipper2/clipper.h"  

@@ -9,7 +9,6 @@
 - [clipper.minkowski.h](Clipper-Minkowski-Unit)
 - [clipper.offset.h](Clipper-Offset-Unit)
 - [clipper.rectclip.h](Clipper-RectClip-Unit)
-- [clipper.triangulation.h](Clipper-Triangulation-Unit)
 
 **Classes**
 
@@ -36,7 +35,6 @@
 - [PointInPolygonResult](PointInPolygonResult)
 - [Rect64](Rect64)
 - [RectD](RectD)
-- [TriangulateResult](TriangulateResult)
 - [ZCallback64](ZCallback64)
 - [ZCallbackD](ZCallbackD)
 
@@ -56,13 +54,12 @@
 - [PolyTreeToPathsD](PolyTreeToPathsD)
 - [RectClip](RectClip)
 - [RectClipLines](RectClipLines)
-- [ReversePath](ReversePath)
+- [std::reverse](ReversePath)
 - [SimplifyPaths](SimplifyPaths)
 - [TranslatePath](TranslatePath)
-- [Triangulate](Triangulate)
 - [TrimCollinear](TrimCollinear)
 - [Union](Union)
-- [XOR](XOR)
+- [Xor](XOR)
 
 **Topics**
 

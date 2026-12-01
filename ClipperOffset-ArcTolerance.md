@@ -14,6 +14,8 @@ Arc tolerance is user defined since there isn't an optimal number of line segmen
 
 The default ArcTolerance is: offset_radius / 500.
 
+An ArcTolerance larger than the absolute value of delta is treated as that value.
+
 *When changing ArcTolerance to a value \> 0, it needs to be a sensible fraction of the offset delta for the reasons given above.*
 
 ## See Also
