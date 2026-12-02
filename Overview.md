@@ -28,8 +28,7 @@ The library also contains a [**header file**](https://github.com/PolyClipping/Cl
 
 ## Download:
 
-Latest Version: **2.0.0**  
-Last Update: 17 December 2025  
+Latest Version: **3.0.0** ([changes](Changes))  
 [**Download from GitHub**](https://github.com/PolyClipping/Clipper2)
 
 <a id="terminology"></a>
