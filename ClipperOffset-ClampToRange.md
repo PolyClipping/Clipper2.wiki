@@ -9,11 +9,11 @@ void ClampToRange(bool clamp_to_range);
 
 ClampToRange is false by default.  In that case an offset that can't be built within the [coordinate range](Overview#coord_range) fails, [**Execute**](ClipperOffset-Execute) returns no paths and `ErrorCode()` returns 64 (range error).  Set it to true if you want such an offset clamped instead.
 
-When it's set, a delta from Execute or from the delta callback that is infinite, or at least `MAX_COORD` (2<sup>61</sup> − 1) in magnitude, keeps its sign and takes the largest magnitude below `MAX_COORD`. Offset points outside the coordinate range, including a miter join's point, are clamped to its limits one coordinate at a time. `ErrorCode()` stays 0.
+When it's set, a delta from Execute or from the delta callback that is infinite, or at least `MAX_COORD` (2<sup>61</sup> − 1) in magnitude, keeps its sign and takes the largest magnitude below `MAX_COORD`. Input and offset points (miter points included) have each out-of-range coordinate clamped to the nearest limit, and `ErrorCode()` stays 0.  The one exception is a NaN delta.  There is no magnitude to clamp, so it still fails with a range error.
 
 This setting also caps round joins, round end caps and a single point's circle at 2<sup>20</sup> steps per full circle.  Please note that the cap applies to every offset, including ones that would have succeeded with the default.
 
-Execute reads the setting each time it runs, so it also applies to paths you added earlier.  This means that after a range error you can turn it on and call Execute again with the same paths.
+Execute reads the setting each time it runs, so it also applies to paths you added earlier.  This means that after a range error you can turn it on and call Execute again with the same paths.  Turning it back off makes Execute reject out-of-range input again.
 
 *Caution: A clamped point can cut across the region where an edge left the coordinate range.  The result will stay in range but can differ in shape from the true offset.  A capped arc can also be coarser than [**ArcTolerance**](ClipperOffset-ArcTolerance) asks for.*
 
